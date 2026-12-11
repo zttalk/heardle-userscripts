@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Heardle Links
 // @description  Adds links to YouTube and lyrics to the solution page.
-// @version      1.0.1
+// @version      1.0.2
 // @namespace    https://github.com/zttalk/
 // @updateURL    https://github.com/zttalk/heardle-userscripts/raw/main/heardle-links.user.js
 // @match        https://*.heardledecades.com/
@@ -42,7 +42,7 @@ function findSolution(context) {
 	if (e.tagName === "A") {
 		e = e.parentNode;
 	}
-	const solution = e.innerText.replace(/\s+/g, " ").trim();
+	const solution = e.querySelector(".text-white").innerText.replace(/\s+/g, " ").trim();
 	if (solution === "") {
 		// This tends to happen when reloading an already solved Heardle.
 		console.warn("Found empty solution element.", e);
