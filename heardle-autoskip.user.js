@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Heardle Auto-Skip
-// @description  Automatically triggers a skip instead of halting playback at a boundary. Press PageUp/PageDown/Arrow to disable auto-skip and enter a guess. Also removes the tutorial pop-up and autofocuses the play button.
-// @version      1.0.3
+// @description  Automatically triggers a skip instead of halting playback at a boundary. Press PageUp/PageDown/Arrow to disable auto-skip and enter a guess. Also selects classic mode, removes the tutorial pop-up and autofocuses the play button.
+// @version      1.0.4
 // @namespace    https://github.com/zttalk/
 // @updateURL    https://github.com/zttalk/heardle-userscripts/raw/main/heardle-autoskip.user.js
 // @match        https://*.heardledecades.com/
@@ -30,6 +30,7 @@ const obsLoad = new MutationObserver(function (mutations) {
 			if (!("querySelector" in addedNode)) {
 				continue;
 			}
+			addedNode.querySelector("button#mode-classic-btn")?.click();
 			bar = addedNode.parentNode?.querySelector(".h-3")?.childNodes?.[0]?.childNodes?.[0];
 			if (bar) {
 				console.log("Found bar.", bar);
